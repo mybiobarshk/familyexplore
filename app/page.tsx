@@ -14,6 +14,7 @@ const topics = [
   { value: "親密關係", label: "親密關係", description: "重複遇見相似的距離、失望或責任", icon: Heart },
   { value: "父母與家庭", label: "父母與家庭", description: "想理解家中的角色、期待與未說出的感受", icon: Home },
   { value: "工作與價值", label: "工作與價值", description: "努力未被看見，或常懷疑自己的選擇", icon: BriefcaseBusiness },
+  { value: "身體與健康", label: "身體與健康", description: "面對身體不適時，想學習多一點溫柔地照顧自己", icon: Heart },
 ];
 const feelings: Option[] = [
   { value: "委屈", label: "委屈", description: "我已經很努力，卻仍不被理解" },
@@ -107,6 +108,7 @@ export default function HomePage() {
   return <main className="relative min-h-screen overflow-hidden bg-[#0d0b18] text-white">
     <div className="field-glow field-glow-one" aria-hidden="true" /><div className="field-glow field-glow-two" aria-hidden="true" />
     <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
+      <a href="#practice" className="absolute right-5 top-[5.4rem] rounded-full border border-[#a394ff]/30 bg-[#171326]/80 px-4 py-2 text-sm text-[#d5ceff] transition hover:bg-[#272247] sm:right-8 sm:top-6">免費自我關愛練習</a>
       <div className="flex items-center gap-3"><span className="flex size-9 items-center justify-center rounded-full border border-[#b9adff]/35 bg-[#8170ef]/15"><Sparkles className="size-4 text-[#c9c0ff]" aria-hidden="true" /></span><div><p className="text-sm font-semibold tracking-[.04em]">家庭系統自我探索工具</p><p className="text-xs text-[#8f899f]">看見模式，重新選擇</p></div></div>
       {step > 0 ? <button onClick={reset} className="flex min-h-10 items-center gap-2 rounded-full px-3 text-sm text-[#aaa4ba] transition hover:bg-white/5 hover:text-white"><RotateCcw className="size-4" aria-hidden="true" />重新開始</button> : null}
     </header>
@@ -128,6 +130,19 @@ export default function HomePage() {
           <div className="mt-6 space-y-3"><div className="rounded-2xl border border-white/10 bg-white/[.045] p-4"><p className="text-xs font-semibold tracking-[.1em] text-[#9186dc]">01 · 觀察</p><p className="mt-2 leading-7 text-[#d1ccda]">{reflection.observation}</p></div><div className="rounded-2xl border border-white/10 bg-white/[.045] p-4"><p className="text-xs font-semibold tracking-[.1em] text-[#9186dc]">02 · 分開事實與信念</p><p className="mt-2 leading-7 text-[#d1ccda]">{reflection.distinction}</p></div><div className="rounded-2xl border border-[#a394ff]/30 bg-[#7969da]/10 p-4"><p className="text-xs font-semibold tracking-[.1em] text-[#b4a8ff]">03 · 一個小行動</p><p className="mt-2 leading-7">{reflection.action}</p></div></div>
           <blockquote className="mt-6 border-l-2 border-[#9e91ef] pl-4 text-[.95rem] italic leading-7 text-[#aaa5b9]">「我可以尊重過去的經驗，也可以為現在的自己，選擇一個新的位置。」</blockquote><Button onClick={reset} className="mt-7 h-11 w-full rounded-full bg-[#a394ff] text-[#171126] hover:bg-[#b5a9ff]">再探索另一個主題</Button>
         </div>}
+      </div>
+    </section>
+    <section id="practice" className="relative z-10 mx-auto w-full max-w-6xl scroll-mt-8 px-5 pb-12 sm:px-8 md:pb-16">
+      <div className="rounded-[1.75rem] border border-[#a394ff]/20 bg-[#171326]/90 p-6 shadow-[0_24px_70px_rgba(0,0,0,.24)] sm:p-9">
+        <div className="flex flex-wrap items-center gap-3"><span className="inline-flex items-center gap-2 rounded-full border border-[#a394ff]/25 bg-[#a394ff]/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#c8bdff]"><Heart className="size-3.5" aria-hidden="true" />免費練習 · 約 3 分鐘</span><span className="text-xs text-[#8f899f]">可以慢慢讀，亦可以隨時停下</span></div>
+        <h2 className="mt-5 text-balance text-2xl font-medium tracking-[-.03em] sm:text-3xl">身體不舒服時，先愛番自己</h2>
+        <p className="mt-3 max-w-3xl leading-7 text-[#aaa5b9]">濕疹、關節炎或其他免疫相關困擾，都可能令人疲累或難受。此刻不用責怪自己，也不用逼自己立刻正面；先給自己一點理解和照顧。</p>
+        <ol className="mt-7 grid gap-3 md:grid-cols-3">
+          <li className="rounded-2xl border border-white/10 bg-white/[.045] p-5"><p className="text-xs font-semibold tracking-[.1em] text-[#b4a8ff]">01 · 停一停</p><p className="mt-2 leading-7 text-[#d1ccda]">找個舒服的位置，讓呼吸自然來去。留意此刻身體哪裡最需要溫柔，不必改變任何感受。</p></li>
+          <li className="rounded-2xl border border-white/10 bg-white/[.045] p-5"><p className="text-xs font-semibold tracking-[.1em] text-[#b4a8ff]">02 · 對自己說</p><p className="mt-2 leading-7 text-[#d1ccda]">「我知道現在不容易。我沒有做錯什麼，我值得被照顧。我可以一步一步來。」</p></li>
+          <li className="rounded-2xl border border-white/10 bg-white/[.045] p-5"><p className="text-xs font-semibold tracking-[.1em] text-[#b4a8ff]">03 · 選一件小事</p><p className="mt-2 leading-7 text-[#d1ccda]">想一想現在能支持自己的小行動：休息一下、穿舒服的衣物、按醫護建議照護，或聯絡一位可信任的人。</p></li>
+        </ol>
+        <p className="mt-5 rounded-2xl border border-white/8 bg-white/[.035] px-4 py-3 text-sm leading-6 text-[#aaa5b9]">這是自我關懷練習，不會診斷或治療濕疹、類風濕關節炎或免疫系統疾病，也不代表症狀是你的錯。請繼續依照醫療專業人員的建議照護；症狀持續、加重或令你擔心時，請聯絡醫護人員。</p>
       </div>
     </section>
     <footer className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-2 border-t border-white/8 px-5 py-6 text-xs leading-5 text-[#777184] sm:px-8 md:flex-row md:items-center md:justify-between"><p>這是自我覺察工具，不提供心理診斷或治療。</p><p>若感到持續困擾或不安全，請尋求合資格專業人士協助。</p></footer>

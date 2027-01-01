@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BriefcaseBusiness, Heart, Home, RotateCcw, Sparkles, WalletCards } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import FateExploration from "./fate-exploration";
+import AromaCare from "./aroma-care";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
@@ -112,6 +114,7 @@ export default function HomePage() {
       <div className="flex items-center gap-3"><span className="flex size-9 items-center justify-center rounded-full border border-[#b9adff]/35 bg-[#8170ef]/15"><Sparkles className="size-4 text-[#c9c0ff]" aria-hidden="true" /></span><div><p className="text-sm font-semibold tracking-[.04em]">家庭系統自我探索工具</p><p className="text-xs text-[#8f899f]">看見模式，重新選擇</p></div></div>
       {step > 0 ? <button onClick={reset} className="flex min-h-10 items-center gap-2 rounded-full px-3 text-sm text-[#aaa4ba] transition hover:bg-white/5 hover:text-white"><RotateCcw className="size-4" aria-hidden="true" />重新開始</button> : null}
     </header>
+    <nav aria-label="探索專區" className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap gap-3 px-5 pb-4 pt-8 sm:px-8 sm:pt-0"><a href="#fate" className="rounded-full border border-[#a394ff]/30 px-4 py-2 text-sm text-[#d5ceff]">命運與選擇</a><a href="#aroma-care" className="rounded-full border border-[#a394ff]/30 px-4 py-2 text-sm text-[#d5ceff]">探索精油芳香照護</a></nav>
     <section className="relative z-10 mx-auto grid w-full max-w-6xl gap-10 px-5 pb-10 pt-4 sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(20rem,32rem)] md:items-center md:pb-16 md:pt-10">
       <div className="max-w-xl md:pb-16">
         <p className="mb-4 text-sm font-semibold tracking-[.14em] text-[#a99cff]">A QUIET SPACE FOR YOURSELF</p>
@@ -145,6 +148,8 @@ export default function HomePage() {
         <p className="mt-5 rounded-2xl border border-white/8 bg-white/[.035] px-4 py-3 text-sm leading-6 text-[#aaa5b9]">這是自我關懷練習，不會診斷或治療濕疹、類風濕關節炎或免疫系統疾病，也不代表症狀是你的錯。請繼續依照醫療專業人員的建議照護；症狀持續、加重或令你擔心時，請聯絡醫護人員。</p>
       </div>
     </section>
+    <FateExploration />
+    <AromaCare />
     <footer className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-2 border-t border-white/8 px-5 py-6 text-xs leading-5 text-[#777184] sm:px-8 md:flex-row md:items-center md:justify-between"><p>這是自我覺察工具，不提供心理診斷或治療。</p><p>若感到持續困擾或不安全，請尋求合資格專業人士協助。</p></footer>
   </main>;
 }
